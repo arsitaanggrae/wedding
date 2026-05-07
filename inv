@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Undangan Pernikahan | Michelle & Kevin</title>
+  <!-- Font Awesome Icons (opsional untuk ikon) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Elegant Serif & Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fbf9f5;
+      font-family: 'Montserrat', sans-serif;
+      color: #2e2a28;
+      line-height: 1.5;
+    }
+
+    /* container utama */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fffefc;
+      box-shadow: 0 0 40px rgba(0,0,0,0.03);
+    }
+
+    /* section umum */
+    section {
+      padding: 4rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid #f0ede8;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 2.5rem;
+      color: #5f4c3b;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 1px;
+      background: #d4c5b2;
+    }
+
+    /* hero / cover */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(rgba(255,250,240,0.88), rgba(255,245,235,0.9)), url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+      padding: 2rem;
+    }
+    .hero-sub {
+      font-size: 0.9rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #9b7b5e;
+    }
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      font-weight: 600;
+      margin: 1.5rem 0 0.5rem;
+      color: #3e2c21;
+    }
+    .hero-names span {
+      display: inline-block;
+      margin: 0 1rem;
+    }
+    .hero-date {
+      font-size: 1.1rem;
+      margin-top: 2rem;
+      border-top: 1px solid #d4c2b0;
+      padding-top: 1.5rem;
+      display: inline-block;
+    }
+    .loading-bar {
+      width: 200px;
+      height: 2px;
+      background: #e3d9d0;
+      margin: 2rem auto;
+      position: relative;
+    }
+    .loading-fill {
+      width: 27%;
+      height: 100%;
+      background: #b28b6f;
+    }
+
+    /* couple section */
+    .couple-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+      margin: 2rem 0;
+    }
+    .couple-card {
+      flex: 1;
+      min-width: 240px;
+      background: #fefaf5;
+      padding: 1.8rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+    }
+    .couple-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 1rem 0 0.25rem;
+    }
+    .parents {
+      font-size: 0.85rem;
+      color: #7e6956;
+      font-style: italic;
+    }
+
+    /* love story (lorem tetap seperti asli, Anda ganti nanti) */
+    .story-text {
+      max-width: 800px;
+      margin: 1.5rem auto 0;
+      text-align: left;
+      font-size: 0.95rem;
+      color: #4f443c;
+      line-height: 1.7;
+    }
+    .story-text p {
+      margin-bottom: 1rem;
+    }
+
+    /* countdown */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    .time-box {
+      background: #fff;
+      width: 90px;
+      padding: 1rem 0;
+      border-radius: 30px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+      border: 1px solid #f0e3d8;
+    }
+    .time-num {
+      font-size: 2.5rem;
+      font-weight: 500;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .time-label {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* event details */
+    .event-card {
+      background: #fef9f2;
+      padding: 1.8rem;
+      border-radius: 32px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .date-badge {
+      font-size: 3rem;
+      font-weight: 600;
+      font-family: 'Cormorant Garamond', serif;
+      color: #a78364;
+    }
+
+    /* dress code */
+    .color-swatch {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    .swatch {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    /* form */
+    .form-group {
+      margin-bottom: 1rem;
+      text-align: left;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #e2d5ca;
+      border-radius: 40px;
+      font-family: inherit;
+      background: white;
+    }
+    textarea {
+      border-radius: 24px;
+    }
+    button {
+      background: #b28b6f;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #9a6f52;
+    }
+
+    /* Gift & bank */
+    .bank-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .bank-item {
+      background: #f4efe8;
+      padding: 1rem;
+      border-radius: 20px;
+      width: 220px;
+    }
+
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #b7a68e;
+    }
+    @media (max-width: 700px) {
+      section { padding: 2.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Hero Section dengan loading 27% (seperti link) -->
+  <div class="hero">
+    <div class="hero-sub">The Wedding Of</div>
+    <h1 class="hero-names">
+      Michelle <span>&</span> Kevin
+    </h1>
+    <div class="loading-bar"><div class="loading-fill"></div></div>
+    <div class="hero-sub" style="font-size:0.7rem;">Saturday, Sep 20th 2026</div>
+  </div>
+
+  <!-- Ayat -->
+  <section style="padding-top: 2rem;">
+    <p style="font-style: italic; max-width:700px; margin:0 auto; font-size:0.95rem;">“But at the beginning of creation God ‘made them male and female.’ ‘For this reason a man will leave his father and mother and be united to his wife, and the two will become one flesh.’ So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.”</p>
+    <p style="margin-top:1rem; font-size:0.85rem;">— Mark 10:6-9</p>
+  </section>
+
+  <!-- Bride & groom details -->
+  <section>
+    <h2 class="section-title">Bride & Groom</h2>
+    <div class="couple-grid">
+      <div class="couple-card">
+        <div class="couple-name">Michelle Tan</div>
+        <div class="parents">Daughter of Mr. Robert Tan & Mrs. Christina Tan</div>
+      </div>
+      <div class="couple-card">
+        <div class="couple-name">Kevin Wijaya</div>
+        <div class="parents">Son of Mr. Hendra Wijaya & Mrs. Lina Wijaya</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Love story (mirip konten placeholder) -->
+  <section>
+    <h2 class="section-title">The Journey of Two Souls in Love</h2>
+    <div class="story-text">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <!-- Anda bisa mengganti dengan cerita asli -->
+    </div>
+  </section>
+
+  <!-- Countdown timer -->
+  <section>
+    <h2 class="section-title">The Beginning of Forever</h2>
+    <div class="countdown" id="countdown"></div>
+  </section>
+
+  <!-- Event detail -->
+  <section>
+    <div class="event-card">
+      <div class="date-badge">20 SEP 2026</div>
+      <h3 style="margin: 0.8rem 0;">wedding reception</h3>
+      <p>06:00 PM – 09:00 PM</p>
+      <p>Grand Ballroom – The Ritz-Carlton Jakarta<br>Jl. Mega Kuningan Kav. E1.1, Jakarta Selatan</p>
+    </div>
+  </section>
+
+  <!-- Dress code Atteri -->
+  <section>
+    <h2 class="section-title">Dress Code</h2>
+    <p>WE KINDLY ENCOURAGE OUR GUESTS TO WEAR THESE COLORS FOR OUR SPECIAL DAY</p>
+    <div class="color-swatch">
+      <div class="swatch" style="background:#D4C2B0;"></div>
+      <div class="swatch" style="background:#9E7B62;"></div>
+      <div class="swatch" style="background:#F3E1D0;"></div>
+      <div class="swatch" style="background:#5D4B3A;"></div>
+    </div>
+  </section>
+
+  <!-- RSVP + Wishes -->
+  <section>
+    <h2 class="section-title">Kindly Confirm Your Presence</h2>
+    <form id="rsvpForm">
+      <div class="form-group"><input type="text" placeholder="Nama" required></div>
+      <div class="form-group"><input type="text" placeholder="WhatsApp / No. HP"></div>
+      <div class="form-group"><textarea rows="3" placeholder="Doa & ucapan"></textarea></div>
+      <button type="submit">Kirim Konfirmasi</button>
+    </form>
+    <p style="margin-top: 2rem; font-size:0.8rem;">Thank You for your blessing</p>
+  </section>
+
+  <!-- Wedding Gift + Bank -->
+  <section>
+    <h2 class="section-title">Wedding Gift</h2>
+    <p>For family and friends who would like to send a gift. Tap the buttons below:</p>
+    <div class="bank-list">
+      <div class="bank-item"><strong>Bank BCA</strong><br>Clara<br>1234567890</div>
+      <div class="bank-item"><strong>Bank Mandiri</strong><br>Kevin W<br>0987654321</div>
+    </div>
+    <div style="margin-top: 2rem;">
+      <p><strong>Send Gift via Delivery</strong></p>
+      <div class="form-group"><input placeholder="Nama pengirim"></div>
+      <div class="form-group"><input placeholder="No Resi"></div>
+      <div class="form-group"><input placeholder="Alamat"></div>
+      <button onclick="alert('Terima kasih! Data akan diproses.')">Kirim Detail Gift</button>
+    </div>
+  </section>
+
+  <!-- Live streaming & Instagram Filter -->
+  <section>
+    <h2 class="section-title">Live Moment</h2>
+    <button style="background:#ac8e74; margin:1rem;">📸 Gunakan Filter Instagram</button>
+    <p><a href="#" style="color:#b28b6f;">Join Live Streaming →</a></p>
+  </section>
+
+  <footer>
+    © 2026 Michelle & Kevin | Undangan Pernikahan Digital
+  </footer>
+</div>
+
+<script>
+  // Countdown timer to Sep 20, 2026 18:00:00
+  function updateCountdown() {
+    const targetDate = new Date(2026, 8, 20, 18, 0, 0).getTime();
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff < 0) {
+      document.getElementById('countdown').innerHTML = '<div class="time-box"><div class="time-num">0</div><div class="time-label">Days</div></div><div class="time-box"><div class="time-num">0</div><div class="time-label">Hours</div></div>';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (86400000)) / (3600000));
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('countdown').innerHTML = `
+      <div class="time-box"><div class="time-num">${days}</div><div class="time-label">Days</div></div>
+      <div class="time-box"><div class="time-num">${hours}</div><div class="time-label">Hours</div></div>
+      <div class="time-box"><div class="time-num">${minutes}</div><div class="time-label">Minutes</div></div>
+      <div class="time-box"><div class="time-num">${seconds}</div><div class="time-label">Seconds</div></div>
+    `;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // simple form handling
+  document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Konfirmasi kehadiran dan ucapan telah terkirim. Terima kasih!');
+    this.reset();
+  });
+</script>
+</body>
+</html>
